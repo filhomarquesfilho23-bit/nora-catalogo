@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NÒRA | Moda Feminina em Teresina</title>
+  <title>NÒRA | Moda Feminina • Catálogo Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #faf7f5;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #6b645f;
-      --accent: #b87365;
-      --accent-dark: #94564a;
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --dark: #0d0d0d;
+      --red: #d9232e;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
       --whatsapp: #25d366;
-      --border: #ebe4df;
     }
 
     * {
@@ -25,789 +25,1054 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 88px;
+      padding-bottom: 132px;
     }
 
-    .top-bar {
-      background: #1c1917;
-      color: #f5ebe6;
-      text-align: center;
-      font-size: 0.78rem;
-      padding: 8px 12px;
-      letter-spacing: 0.4px;
-    }
-
-    header {
-      background: var(--surface);
-      padding: 24px 16px 20px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.4rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--text);
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 0.85rem;
-      color: var(--accent);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-top: 4px;
-    }
-
-    .rating-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fdf6f3;
-      border: 1px solid #f0dfd8;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: var(--text);
-      margin-top: 12px;
-      font-weight: 500;
-    }
-
-    .rating-badge span.stars {
-      color: #eab308;
-    }
-
-    .quick-tools {
-      max-width: 960px;
-      margin: 14px auto 0;
-      padding: 0 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .tool-btn {
-      background: var(--surface);
-      border: 1px solid var(--accent);
-      color: var(--accent-dark);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+    /* Barra Superior Preta */
+    .top-promo {
+      background: var(--dark);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: 0.2s;
-    }
-
-    .tool-btn:hover {
-      background: #fdf6f3;
-    }
-
-    .tool-status {
+      gap: 10px;
+      padding: 8px 12px;
       font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .top-pill {
+      background: var(--red);
+      color: #ffffff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .top-link {
+      color: #ffffff;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Cabeçalho Branco Limpo */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 4px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+
+    .bag-badge {
+      position: absolute;
+      top: -2px;
+      right: -4px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Barra de Busca */
+    .search-drawer {
+      display: none;
+      padding: 10px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-drawer.open {
       display: block;
+    }
+
+    .search-drawer input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    /* Banner Hero Escuro */
+    .hero-banner {
+      background: radial-gradient(circle at 80% 30%, #3b0d11 0%, #12090a 55%, #090909 100%);
+      color: #ffffff;
+      padding: 22px 16px 18px;
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      color: #d4d4d4;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0 8px;
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: #e5e5e5;
+      margin-bottom: 14px;
+    }
+
+    .hero-notice {
+      background: #f5f5f5;
+      color: #111111;
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-notice span.check {
+      color: var(--red);
+      font-size: 1rem;
+    }
+
+    /* Grelha 2x2 de Vantagens */
+    .perks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .perk-item {
+      padding: 11px 10px;
+    }
+
+    .perk-item:nth-child(odd) {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .perk-item:nth-child(1),
+    .perk-item:nth-child(2) {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .perk-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .perk-desc {
+      font-size: 0.72rem;
+      color: #bdbdbd;
       margin-top: 2px;
     }
 
-    .store-info {
+    /* Cartão de Localização e WhatsApp Direto */
+    .store-contact-bar {
       max-width: 960px;
-      margin: 10px auto 0;
+      margin: 12px auto 0;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .store-contact-bar {
+        grid-template-columns: 1.3fr 1fr;
+      }
+    }
+
+    .loc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .loc-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .loc-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .loc-tag {
+      background: #111111;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .zap-card {
+      background: #ecfdf3;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-decoration: none;
+      color: #064e3b;
+    }
+
+    .zap-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .zap-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: #047857;
+    }
+
+    .zap-pill {
+      background: var(--whatsapp);
+      color: #052e16;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Barra de Filtro e Visualização */
+    .toolbar {
+      max-width: 960px;
+      margin: 8px auto 0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .view-toggles {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.82rem;
+    .view-btn {
+      background: none;
+      border: 1px solid transparent;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #999999;
+      font-size: 1rem;
     }
 
-    .info-card strong {
-      display: block;
-      color: var(--text);
-      margin-bottom: 2px;
+    .view-btn.active {
+      color: #111111;
+      border-color: #cccccc;
     }
 
-    .info-card span {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .controls {
+    .chips-bar {
       max-width: 960px;
-      margin: 18px auto 12px;
-      padding: 0 16px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      font-size: 0.92rem;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .filters {
+      margin: 0 auto;
+      padding: 10px 16px 4px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
       scrollbar-width: none;
     }
 
-    .filters::-webkit-scrollbar {
+    .chips-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .filter-btn {
+    .chip {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: 0.2s;
     }
 
-    .filter-btn.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
+    .chip.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
     }
 
-    .catalog {
+    /* Grelha de Produtos */
+    .products-grid {
       max-width: 960px;
       margin: 10px auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    @media (min-width: 640px) {
-      .catalog {
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
+    .products-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 680px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
       }
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .product-card {
+      background: #ffffff;
+      border: 1px solid #eeeeee;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-    }
-
-    .card-img-wrap {
+    .img-box {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 4;
-      background: #efeae6;
+      background: #eceae6;
       overflow: hidden;
     }
 
-    .card-img-wrap img {
+    .img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .tag {
+    .discount-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(28, 25, 23, 0.85);
-      color: #fff;
+      background: var(--red);
+      color: #ffffff;
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 800;
       padding: 4px 9px;
-      border-radius: 6px;
-      text-transform: uppercase;
+      border-radius: 999px;
     }
 
-    .card-body {
-      padding: 12px;
+    .product-info {
+      padding: 10px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .card-cat {
+    .product-name {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .old-price {
       font-size: 0.72rem;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      text-decoration: line-through;
     }
 
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin: 2px 0 4px;
-      color: var(--text);
+    .new-price {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--dark);
     }
 
-    .card-sizes {
-      font-size: 0.76rem;
-      color: var(--muted);
+    .pix-note {
+      font-size: 0.7rem;
+      color: #15803d;
+      font-weight: 600;
       margin-bottom: 8px;
     }
 
-    .card-price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--accent-dark);
+    .btn-order {
       margin-top: auto;
-      margin-bottom: 10px;
+      background: var(--dark);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 7px;
+      display: block;
     }
 
-    .btn-buy {
+    /* Rodapé de Endereço Completo */
+    .store-footer {
+      max-width: 960px;
+      margin: 22px auto 10px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .store-footer strong {
+      color: var(--text);
+    }
+
+    /* Botão Flutuante de WhatsApp */
+    .zap-float {
+      position: fixed;
+      right: 14px;
+      bottom: 104px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      background: var(--text);
-      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
       text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 10px;
-      border-radius: 9px;
-      transition: background 0.2s;
-      border: none;
-      cursor: pointer;
-      width: 100%;
+      z-index: 130;
     }
 
-    .btn-buy:hover {
-      background: var(--accent-dark);
+    /* Barra Inferior Fixa: VOCÊ USA? P | M | G | GG */
+    .size-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid #dddddd;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+      padding: 10px 16px 14px;
+      z-index: 120;
     }
 
-    .location-box {
+    .size-dock-inner {
       max-width: 960px;
-      margin: 26px auto 10px;
-      padding: 0 16px;
+      margin: 0 auto;
     }
 
-    .location-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      text-align: center;
+    .size-dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
-    .location-card h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
-
-    .location-card p {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .btn-map {
-      display: inline-block;
-      border: 1px solid var(--text);
-      color: var(--text);
-      text-decoration: none;
-      padding: 9px 18px;
-      border-radius: 999px;
+    .size-dock-title {
+      font-family: 'Montserrat', sans-serif;
       font-size: 0.84rem;
-      font-weight: 600;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
-    .modal-backdrop {
+    .size-dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .measure-pill {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #111111;
+      cursor: pointer;
+    }
+
+    .dock-close {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .size-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .size-btn {
+      background: #ffffff;
+      border: 1px solid #d4d4d4;
+      border-radius: 999px;
+      padding: 8px 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #111111;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .size-btn.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    /* Modais */
+    .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(28, 25, 23, 0.65);
+      background: rgba(0, 0, 0, 0.65);
       z-index: 200;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .modal-bg.open {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--surface);
+    .modal-card {
+      background: #ffffff;
       width: 100%;
       max-width: 420px;
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 20px;
       position: relative;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
     }
 
-    .modal-close {
+    .modal-x {
       position: absolute;
-      top: 14px;
-      right: 16px;
+      top: 12px;
+      right: 14px;
       background: none;
       border: none;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       cursor: pointer;
-      color: var(--muted);
     }
 
-    .modal-box h3 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      margin-bottom: 4px;
+    .modal-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
     }
 
-    .modal-box p.sub {
+    .modal-card p {
       font-size: 0.82rem;
       color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    table.size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
       margin-bottom: 14px;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-      text-align: left;
+    table.size-table th,
+    table.size-table td {
+      border: 1px solid #e5e5e5;
+      padding: 8px;
+      text-align: center;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .form-group select,
-    .form-group input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-
-    .result-banner {
-      background: #fdf6f3;
-      border: 1px solid #ecd6cd;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 0.86rem;
-    }
-
-    .result-banner strong {
-      color: var(--accent-dark);
-      font-size: 0.96rem;
-    }
-
-    .whatsapp-float {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 440px;
-      background: var(--whatsapp);
-      color: #fff;
-      text-decoration: none;
+    table.size-table th {
+      background: #f5f5f5;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 14px 20px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-      z-index: 99;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cccccc;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary-full {
+      width: 100%;
+      background: var(--dark);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar">
-    ✨ Novidades toda semana • Delivery em Teresina e retirada no Grand Dirceu Shopping
+  <!-- Barra Superior -->
+  <div class="top-promo">
+    <span class="top-pill">OFERTAS DE DEZEMBRO</span>
+    <span class="top-link" onclick="scrollToCatalog()">VER OFERTAS ⌄</span>
   </div>
 
-  <header>
-    <div class="brand-title">NÒRA</div>
-    <div class="brand-sub">Moda Feminina • Teresina (@lojanora_)</div>
-    <div class="rating-badge">
-      <span class="stars">★★★★★</span> 5,0 no Google • Grand Dirceu Shopping
+  <!-- Cabeçalho Principal -->
+  <header class="navbar">
+    <div class="nav-group">
+      <button class="icon-btn" onclick="openModal('modalInfo')" aria-label="Localização e Contato">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+      </button>
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="Buscar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+    </div>
+
+    <div class="brand-logo">NÒRA</div>
+
+    <div class="nav-group">
+      <a class="icon-btn" href="https://maps.google.com/?q=Grand+Dirceu+Shopping+Av.+Dep.+Paulo+Ferraz+Beira+Rio+Teresina+PI" target="_blank" aria-label="Como Chegar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+      </a>
+      <a class="icon-btn" id="headerWaLink" href="#" target="_blank" aria-label="WhatsApp">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-badge" id="sizeBadge">M</span>
+      </a>
     </div>
   </header>
 
-  <section class="quick-tools">
-    <button class="tool-btn" onclick="openModal('modalProvador')">
-      <div>
-        👗 Provador Virtual
-        <span class="tool-status" id="statusTamanho">Descubra seu tamanho ideal</span>
+  <!-- Campo de Busca -->
+  <div class="search-drawer" id="searchDrawer">
+    <input type="text" id="searchInput" placeholder="Buscar vestido, conjunto, cropped, body..." oninput="renderProducts()" />
+  </div>
+
+  <!-- Banner de Destaque Escuro -->
+  <section class="hero-banner">
+    <div class="hero-inner">
+      <span class="hero-tag">OFERTAS DE DEZEMBRO</span>
+      <div class="hero-kicker">COLEÇÃO FEMININA NÒRA</div>
+      <h1 class="hero-title">ATÉ 30% OFF</h1>
+      <p class="hero-sub">Peças selecionadas no Grand Dirceu Shopping com envio rápido em Teresina.</p>
+
+      <div class="hero-notice">
+        <span class="check">✓</span>
+        <span>TAMANHO E ENTREGA ENVIADOS AUTOMATICAMENTE NO WHATSAPP</span>
       </div>
+
+      <div class="perks-grid">
+        <div class="perk-item">
+          <div class="perk-title">ENTREGA RÁPIDA</div>
+          <div class="perk-desc">Teresina e retirada grátis na loja</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-title">ATÉ 3X SEM JUROS</div>
+          <div class="perk-desc">Facilidade no cartão na loja ou link</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-title">5,0 ★ NO GOOGLE</div>
+          <div class="perk-desc">Grand Dirceu Shopping • Teresina</div>
+        </div>
+        <div class="perk-item">
+          <div class="perk-title">5% EXTRA NO PIX</div>
+          <div class="perk-desc">Válido em toda a vitrine online</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cartões Visíveis de Localização e WhatsApp -->
+  <section class="store-contact-bar">
+    <a class="loc-card" href="https://maps.google.com/?q=Grand+Dirceu+Shopping+Av.+Dep.+Paulo+Ferraz+Beira+Rio+Teresina+PI" target="_blank">
+      <div class="loc-text">
+        <strong>📍 Grand Dirceu Shopping • Teresina - PI</strong>
+        <span>Av. Dep. Paulo Ferraz - Beira Rio (Aberto até 19h)</span>
+      </div>
+      <span class="loc-tag">Ver Mapa</span>
+    </a>
+
+    <a class="zap-card" id="barWaLink" href="#" target="_blank">
+      <div class="zap-text">
+        <strong>💬 WhatsApp Oficial NÒRA</strong>
+        <span>(86) 98169-8771 • @lojanora_</span>
+      </div>
+      <span class="zap-pill">Chamar Zap</span>
+    </a>
+  </section>
+
+  <!-- Barra de Filtro e Visualização -->
+  <div class="toolbar" id="catalogAnchor">
+    <button class="filter-trigger" onclick="openModal('modalEntrega')">
+      <span>☰ Filtrar & Entrega</span>
     </button>
-    <button class="tool-btn" onclick="openModal('modalEntrega')">
-      <div>
-        🛵 Entrega em Teresina
-        <span class="tool-status" id="statusEntrega">Calcular frete ou retirada</span>
-      </div>
-    </button>
-  </section>
-
-  <section class="store-info">
-    <div class="info-card">
-      <strong>📍 Onde estamos</strong>
-      <span>Grand Dirceu Shopping - Av. Dep. Paulo Ferraz, Teresina - PI</span>
-    </div>
-    <div class="info-card">
-      <strong>🕒 Funcionamento</strong>
-      <span>Aberto • Fecha às 19:00</span>
-    </div>
-  </section>
-
-  <section class="controls">
-    <input 
-      type="text" 
-      id="searchInput" 
-      class="search-input" 
-      placeholder="Buscar peça (ex: conjunto, vestido, alfaiataria...)"
-      oninput="filterProducts()"
-    />
-    <div class="filters" id="filterBar">
-      <button class="filter-btn active" onclick="setCategory('Todos', this)">Todos</button>
-      <button class="filter-btn" onclick="setCategory('Conjuntos', this)">Conjuntos</button>
-      <button class="filter-btn" onclick="setCategory('Vestidos', this)">Vestidos</button>
-      <button class="filter-btn" onclick="setCategory('Alfaiataria', this)">Alfaiataria</button>
-      <button class="filter-btn" onclick="setCategory('Promoção', this)">Destaques</button>
-    </div>
-  </section>
-
-  <main class="catalog" id="catalogGrid"></main>
-
-  <section class="location-box">
-    <div class="location-card">
-      <h3>Visite nossa loja física</h3>
-      <p>Grand Dirceu Shopping — Av. Dep. Paulo Ferraz - Beira Rio, Teresina - PI, 64075-535</p>
-      <a 
-        class="btn-map" 
-        href="https://www.google.com/maps/search/?api=1&query=NORA+Moda+Feminina+Grand+Dirceu+Shopping+Teresina" 
-        target="_blank"
-      >
-        Abrir rota no Google Maps
-      </a>
-    </div>
-  </section>
-
-  <a 
-    id="floatWhatsApp"
-    class="whatsapp-float" 
-    href="#" 
-    target="_blank"
-  >
-    💬 Falar com consultora no WhatsApp
-  </a>
-
-  <div class="modal-backdrop" id="modalProvador" onclick="backdropClose(event, 'modalProvador')">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('modalProvador')">×</button>
-      <h3>Provador Virtual</h3>
-      <p class="sub">Informe suas medidas aproximadas para recomendarmos seu tamanho na NÒRA.</p>
-
-      <div class="form-group">
-        <label>Sua altura (cm)</label>
-        <input type="number" id="alturaInput" placeholder="Ex: 165" value="165" min="140" max="200">
-      </div>
-
-      <div class="form-group">
-        <label>Seu peso aproximado (kg)</label>
-        <input type="number" id="pesoInput" placeholder="Ex: 62" value="62" min="40" max="140">
-      </div>
-
-      <div class="form-group">
-        <label>Como prefere o caimento?</label>
-        <select id="caimentoInput">
-          <option value="padrao">Ajustado na medida (Padrão)</option>
-          <option value="soltinho">Mais soltinho / confortável</option>
-        </select>
-      </div>
-
-      <div class="result-banner" id="resultadoProvador">
-        Tamanho sugerido: <strong>M (38/40)</strong> — Ideal para peças de alfaiataria e vestidos fluidos.
-      </div>
-
-      <button class="btn-buy" onclick="aplicarTamanho()">Salvar meu tamanho no catálogo</button>
+    <div class="view-toggles">
+      <button class="view-btn" id="btnOneCol" onclick="setColumns(1)" title="1 por linha">▢</button>
+      <button class="view-btn active" id="btnTwoCol" onclick="setColumns(2)" title="Grade">⊞</button>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="modalEntrega" onclick="backdropClose(event, 'modalEntrega')">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('modalEntrega')">×</button>
-      <h3>Entrega em Teresina</h3>
-      <p class="sub">Consulte a taxa estimada de motoboy saindo do Grand Dirceu Shopping ou retire grátis.</p>
+  <!-- Categorias -->
+  <div class="chips-bar">
+    <button class="chip active" onclick="selectCat('Todos', this)">Todos</button>
+    <button class="chip" onclick="selectCat('Vestidos', this)">Vestidos</button>
+    <button class="chip" onclick="selectCat('Conjuntos', this)">Conjuntos</button>
+    <button class="chip" onclick="selectCat('Blusas & Bodys', this)">Blusas & Bodys</button>
+  </div>
 
-      <div class="form-group">
-        <label>Selecione sua região / bairro</label>
-        <select id="zonaSelect" onchange="calcularEntrega()">
-          <option value="retirada">Retirar na loja (Grand Dirceu Shopping) — Grátis</option>
-          <option value="sudeste">Zona Sudeste (Dirceu, Renascença, Gurupi, Parque Ideal)</option>
-          <option value="leste">Zona Leste (Fátima, Jóquei, Ininga, São Cristóvão, Horto)</option>
-          <option value="centro">Centro / Sul (Centro, Piçarra, Monte Castelo, Vermelha)</option>
-          <option value="norte">Zona Norte (Primavera, Buenos Aires, Mocambinho, Aeroporto)</option>
-          <option value="timon">Timon - MA (Centro / Parque Piauí)</option>
-        </select>
+  <!-- Grade de Produtos -->
+  <main class="products-grid" id="productsGrid"></main>
+
+  <!-- Rodapé com Endereço e Zap -->
+  <footer class="store-footer">
+    <strong>NÒRA | Moda Feminina</strong><br>
+    📍 Grand Dirceu Shopping — Av. Dep. Paulo Ferraz - Beira Rio, Teresina - PI, 64075-535<br>
+    📱 WhatsApp: <strong>(86) 98169-8771</strong> • Instagram: <strong>@lojanora_</strong> • Horário: até 19:00
+  </footer>
+
+  <!-- Botão Flutuante Direto do WhatsApp -->
+  <a class="zap-float" id="floatWaBtn" href="#" target="_blank" aria-label="WhatsApp NÒRA">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <!-- Barra Inferior Fixa: VOCÊ USA? P | M | G | GG -->
+  <div class="size-dock" id="sizeDock">
+    <div class="size-dock-inner">
+      <div class="size-dock-header">
+        <span class="size-dock-title">VOCÊ USA?</span>
+        <div class="size-dock-actions">
+          <button class="measure-pill" onclick="openModal('modalMedidas')">📏 Tabela de medidas</button>
+          <button class="dock-close" onclick="document.getElementById('sizeDock').style.display='none'">×</button>
+        </div>
       </div>
-
-      <div class="result-banner" id="resultadoEntrega">
-        <strong>Retirada na loja: R$ 0,00 (Grátis)</strong><br>
-        Pronto para retirada no mesmo dia até às 19:00.
+      <div class="size-buttons">
+        <button class="size-btn" onclick="pickSize('P', this)">P</button>
+        <button class="size-btn active" onclick="pickSize('M', this)">M</button>
+        <button class="size-btn" onclick="pickSize('G', this)">G</button>
+        <button class="size-btn" onclick="pickSize('GG', this)">GG</button>
       </div>
+    </div>
+  </div>
 
-      <button class="btn-buy" onclick="aplicarEntrega()">Confirmar opção de entrega</button>
+  <!-- Modal Tabela de Medidas -->
+  <div class="modal-bg" id="modalMedidas" onclick="closeBg(event, 'modalMedidas')">
+    <div class="modal-card">
+      <button class="modal-x" onclick="closeModal('modalMedidas')">×</button>
+      <h3>Tabela de Medidas NÒRA</h3>
+      <p>Referência aproximada para escolher seu tamanho com segurança:</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Tamanho</th>
+            <th>Numeração</th>
+            <th>Busto</th>
+            <th>Cintura</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>P</strong></td><td>36 - 38</td><td>84 - 88 cm</td><td>66 - 70 cm</td></tr>
+          <tr><td><strong>M</strong></td><td>40</td><td>90 - 94 cm</td><td>72 - 76 cm</td></tr>
+          <tr><td><strong>G</strong></td><td>42</td><td>96 - 100 cm</td><td>78 - 82 cm</td></tr>
+          <tr><td><strong>GG</strong></td><td>44</td><td>102 - 106 cm</td><td>84 - 88 cm</td></tr>
+        </tbody>
+      </table>
+      <button class="btn-primary-full" onclick="closeModal('modalMedidas')">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Modal Entrega em Teresina -->
+  <div class="modal-bg" id="modalEntrega" onclick="closeBg(event, 'modalEntrega')">
+    <div class="modal-card">
+      <button class="modal-x" onclick="closeModal('modalEntrega')">×</button>
+      <h3>Entrega ou Retirada</h3>
+      <p>Selecione como deseja receber seu pedido em Teresina:</p>
+      <select class="select-box" id="entregaSelect" onchange="renderProducts()">
+        <option value="Retirada no Grand Dirceu Shopping (Grátis)">Retirar na loja — Grand Dirceu Shopping (Grátis)</option>
+        <option value="Entrega Zona Sudeste / Dirceu (~R$ 8,00)">Zona Sudeste / Dirceu (~R$ 8,00)</option>
+        <option value="Entrega Zona Leste (~R$ 12,00)">Zona Leste (~R$ 12,00)</option>
+        <option value="Entrega Centro / Zona Sul (~R$ 15,00)">Centro / Zona Sul (~R$ 15,00)</option>
+        <option value="Entrega Zona Norte / Timon (~R$ 18,00)">Zona Norte / Timon (~R$ 18,00)</option>
+      </select>
+      <button class="btn-primary-full" onclick="closeModal('modalEntrega')">Aplicar nos Pedidos</button>
+    </div>
+  </div>
+
+  <!-- Modal Localização e Contato -->
+  <div class="modal-bg" id="modalInfo" onclick="closeBg(event, 'modalInfo')">
+    <div class="modal-card">
+      <button class="modal-x" onclick="closeModal('modalInfo')">×</button>
+      <h3>NÒRA | Moda Feminina</h3>
+      <p>
+        📍 <strong>Grand Dirceu Shopping</strong><br>
+        Av. Dep. Paulo Ferraz - Beira Rio, Teresina - PI, 64075-535<br>
+        📱 WhatsApp: <strong>(86) 98169-8771</strong><br>
+        📸 Instagram: <strong>@lojanora_</strong> • Aberto até às 19:00<br>
+        ⭐ Avaliação 5,0 no Google
+      </p>
+      <a class="btn-primary-full" href="https://maps.google.com/?q=Grand+Dirceu+Shopping+Av.+Dep.+Paulo+Ferraz+Beira+Rio+Teresina+PI" target="_blank">📍 Abrir Localização no Google Maps</a>
+      <a class="btn-primary-full" id="modalWaBtn" href="#" target="_blank" style="background:#25d366;color:#052e16;">💬 Chamar no WhatsApp (86) 98169-8771</a>
     </div>
   </div>
 
   <script>
-    // Número oficial da NÒRA Moda Feminina (Grand Dirceu Shopping - Teresina)
-    const WHATSAPP_LOJA = "5586981698771";
+    const WHATSAPP_NORA = "5586981698771";
 
     const produtos = [
       {
-        nome: "Conjunto Alfaiataria Pantalona",
-        categoria: "Conjuntos",
-        tag: "Vitrine",
-        tamanhos: "P, M, G",
-        preco: "R$ 169,90",
-        imagem: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        nome: "Vestido Midi Fluido Elegante",
+        nome: "Vestido Midi Alfaiataria Luna",
         categoria: "Vestidos",
-        tag: "Novidade",
-        tamanhos: "P, M, G, GG",
+        desconto: "25% OFF",
+        precoAntigo: "R$ 199,90",
         preco: "R$ 149,90",
+        pix: "R$ 142,40 no PIX",
         imagem: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
       },
       {
-        nome: "Blazer Estruturado Clássico",
-        categoria: "Alfaiataria",
-        tag: "Mais vendido",
-        tamanhos: "P, M, G",
-        preco: "R$ 189,90",
-        imagem: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+        nome: "Conjunto Linho Chic Bege",
+        categoria: "Conjuntos",
+        desconto: "20% OFF",
+        precoAntigo: "R$ 229,90",
+        preco: "R$ 183,90",
+        pix: "R$ 174,70 no PIX",
+        imagem: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
       },
       {
-        nome: "Conjunto Linho Leve Off-White",
-        categoria: "Conjuntos",
-        tag: "Destaque",
-        tamanhos: "M, G",
-        preco: "R$ 159,90",
+        nome: "Body Canelado Essential Black",
+        categoria: "Blusas & Bodys",
+        desconto: "30% OFF",
+        precoAntigo: "R$ 99,90",
+        preco: "R$ 69,90",
+        pix: "R$ 66,40 no PIX",
         imagem: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
       },
       {
-        nome: "Vestido Longo Festa & Eventos",
+        nome: "Vestido Curto Drapeado Noite",
         categoria: "Vestidos",
-        tag: "Promoção",
-        tamanhos: "P, M, G",
-        preco: "R$ 179,90",
+        desconto: "22% OFF",
+        precoAntigo: "R$ 179,90",
+        preco: "R$ 139,90",
+        pix: "R$ 132,90 no PIX",
         imagem: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80"
       },
       {
-        nome: "Calça Alfaiataria Cintura Alta",
-        categoria: "Alfaiataria",
-        tag: "Essencial",
-        tamanhos: "36 ao 44",
-        preco: "R$ 129,90",
-        imagem: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80"
+        nome: "Conjunto Cropped & Pantalona",
+        categoria: "Conjuntos",
+        desconto: "25% OFF",
+        precoAntigo: "R$ 239,90",
+        preco: "R$ 179,90",
+        pix: "R$ 170,90 no PIX",
+        imagem: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Blusa Assimétrica Elegance",
+        categoria: "Blusas & Bodys",
+        desconto: "28% OFF",
+        precoAntigo: "R$ 119,90",
+        preco: "R$ 86,30",
+        pix: "R$ 81,90 no PIX",
+        imagem: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
-    let selectedCategory = "Todos";
-    let tamanhoEscolhido = "";
-    let entregaEscolhida = "";
+    let categoriaAtual = "Todos";
+    let tamanhoSelecionado = "M";
 
-    function buildWhatsAppLink(texto) {
-      return `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
+    function buildWaUrl(texto) {
+      return `https://wa.me/${WHATSAPP_NORA}?text=${encodeURIComponent(texto)}`;
     }
 
-    function updateFloatButton() {
-      let msg = "Olá! Vim pelo catálogo digital da NÒRA Moda Feminina e gostaria de ver as novidades.";
-      if (tamanhoEscolhido) msg += ` Meu tamanho sugerido é ${tamanhoEscolhido}.`;
-      if (entregaEscolhida) msg += ` Preferência: ${entregaEscolhida}.`;
-      document.getElementById("floatWhatsApp").href = buildWhatsAppLink(msg);
+    const msgGeral = buildWaUrl(
+      "Olá, NÒRA! Vim pelo catálogo digital da loja no Grand Dirceu Shopping e gostaria de atendimento."
+    );
+
+    document.getElementById("headerWaLink").href = msgGeral;
+    document.getElementById("barWaLink").href = msgGeral;
+    document.getElementById("floatWaBtn").href = msgGeral;
+    document.getElementById("modalWaBtn").href = msgGeral;
+
+    function toggleSearch() {
+      const drawer = document.getElementById("searchDrawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        document.getElementById("searchInput").focus();
+      }
+    }
+
+    function scrollToCatalog() {
+      document.getElementById("catalogAnchor").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setColumns(cols) {
+      const grid = document.getElementById("productsGrid");
+      grid.classList.toggle("single-col", cols === 1);
+      document.getElementById("btnOneCol").classList.toggle("active", cols === 1);
+      document.getElementById("btnTwoCol").classList.toggle("active", cols === 2);
+    }
+
+    function selectCat(cat, btn) {
+      categoriaAtual = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function pickSize(size, btn) {
+      tamanhoSelecionado = size;
+      document.getElementById("sizeBadge").textContent = size;
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
     }
 
     function openModal(id) {
       document.getElementById(id).classList.add("open");
-      if (id === "modalProvador") calcularTamanho();
-      if (id === "modalEntrega") calcularEntrega();
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
     }
 
-    function backdropClose(e, id) {
+    function closeBg(e, id) {
       if (e.target.id === id) closeModal(id);
     }
 
-    function calcularTamanho() {
-      const altura = parseFloat(document.getElementById("alturaInput").value) || 165;
-      const peso = parseFloat(document.getElementById("pesoInput").value) || 62;
-      const caimento = document.getElementById("caimentoInput").value;
-      const imc = peso / ((altura / 100) * (altura / 100));
+    function renderProducts() {
+      const termo = document.getElementById("searchInput").value.toLowerCase();
+      const entrega = document.getElementById("entregaSelect").value;
+      const grid = document.getElementById("productsGrid");
 
-      let tam = "M (38/40)";
-      if (imc < 20.5) tam = "P (36/38)";
-      else if (imc < 24.5) tam = "M (38/40)";
-      else if (imc < 28.5) tam = "G (42/44)";
-      else tam = "GG (44/46)";
-
-      if (caimento === "soltinho") {
-        if (tam.startsWith("P")) tam = "M (38/40)";
-        else if (tam.startsWith("M")) tam = "G (42/44)";
-        else if (tam.startsWith("G ")) tam = "GG (44/46)";
-      }
-
-      document.getElementById("resultadoProvador").innerHTML =
-        `Tamanho recomendado: <strong>${tam}</strong><br>Caimento pensado para valorizar o conforto da peça.`;
-      return tam;
-    }
-
-    document.getElementById("alturaInput").addEventListener("input", calcularTamanho);
-    document.getElementById("pesoInput").addEventListener("input", calcularTamanho);
-    document.getElementById("caimentoInput").addEventListener("change", calcularTamanho);
-
-    function aplicarTamanho() {
-      tamanhoEscolhido = calcularTamanho();
-      document.getElementById("statusTamanho").textContent = `Seu tamanho: ${tamanhoEscolhido}`;
-      updateFloatButton();
-      filterProducts();
-      closeModal("modalProvador");
-    }
-
-    const tabelasFrete = {
-      retirada: {
-        titulo: "Retirada na loja: R$ 0,00 (Grátis)",
-        detalhe: "Grand Dirceu Shopping — Pronto para retirada hoje até às 19:00.",
-        resumo: "Retirada grátis no Grand Dirceu Shopping"
-      },
-      sudeste: {
-        titulo: "Zona Sudeste (Dirceu e região): ~R$ 8,00 a R$ 10,00",
-        detalhe: "Entrega rápida via motoboy em até 45 min após confirmação.",
-        resumo: "Entrega Zona Sudeste (~R$ 8 a R$ 10)"
-      },
-      leste: {
-        titulo: "Zona Leste (Jóquei, Fátima, Ininga): ~R$ 12,00 a R$ 15,00",
-        detalhe: "Entrega no mesmo dia via motoboy parceiro.",
-        resumo: "Entrega Zona Leste (~R$ 12 a R$ 15)"
-      },
-      centro: {
-        titulo: "Centro / Zona Sul: ~R$ 12,00 a R$ 16,00",
-        detalhe: "Entrega no mesmo dia em horário comercial.",
-        resumo: "Entrega Centro/Sul (~R$ 12 a R$ 16)"
-      },
-      norte: {
-        titulo: "Zona Norte: ~R$ 15,00 a R$ 18,00",
-        detalhe: "Entrega agendada no mesmo dia.",
-        resumo: "Entrega Zona Norte (~R$ 15 a R$ 18)"
-      },
-      timon: {
-        titulo: "Timon - MA: ~R$ 16,00 a R$ 20,00",
-        detalhe: "Consulte disponibilidade de horário com a consultora.",
-        resumo: "Entrega em Timon (~R$ 16 a R$ 20)"
-      }
-    };
-
-    function calcularEntrega() {
-      const zona = document.getElementById("zonaSelect").value;
-      const info = tabelasFrete[zona];
-      document.getElementById("resultadoEntrega").innerHTML =
-        `<strong>${info.titulo}</strong><br>${info.detalhe}`;
-      return info.resumo;
-    }
-
-    function aplicarEntrega() {
-      entregaEscolhida = calcularEntrega();
-      document.getElementById("statusEntrega").textContent = entregaEscolhida;
-      updateFloatButton();
-      filterProducts();
-      closeModal("modalEntrega");
-    }
-
-    function setCategory(cat, btn) {
-      selectedCategory = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      filterProducts();
-    }
-
-    function filterProducts() {
-      const term = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("catalogGrid");
-
-      const filtered = produtos.filter(item => {
-        const matchCat =
-          selectedCategory === "Todos" ||
-          item.categoria === selectedCategory ||
-          (selectedCategory === "Promoção" && (item.tag === "Promoção" || item.tag === "Destaque"));
-        const matchText =
-          item.nome.toLowerCase().includes(term) ||
-          item.categoria.toLowerCase().includes(term);
-        return matchCat && matchText;
+      const lista = produtos.filter(p => {
+        const okCat = categoriaAtual === "Todos" || p.categoria === categoriaAtual;
+        const okBusca = p.nome.toLowerCase().includes(termo) || p.categoria.toLowerCase().includes(termo);
+        return okCat && okBusca;
       });
 
-      grid.innerHTML = filtered.map(item => {
-        let msg = `Olá! Tenho interesse na peça *${item.nome}* (${item.preco}) que vi no catálogo da NÒRA.`;
-        if (tamanhoEscolhido) msg += `\n• Tamanho sugerido no provador: *${tamanhoEscolhido}*`;
-        if (entregaEscolhida) msg += `\n• Opção de entrega: *${entregaEscolhida}*`;
-
+      grid.innerHTML = lista.map(p => {
+        const msg = `Olá, NÒRA! Gostaria de reservar pelo catálogo:\n• Peça: *${p.nome}*\n• Tamanho selecionado: *${tamanhoSelecionado}*\n• Valor: *${p.preco}* (${p.pix})\n• Entrega: *${entrega}*`;
         return `
-          <article class="card">
-            <div class="card-img-wrap">
-              <span class="tag">${item.tag}</span>
-              <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
+          <article class="product-card">
+            <div class="img-box">
+              <span class="discount-badge">${p.desconto}</span>
+              <img src="${p.imagem}" alt="${p.nome}" loading="lazy" />
             </div>
-            <div class="card-body">
-              <span class="card-cat">${item.categoria}</span>
-              <h2 class="card-title">${item.nome}</h2>
-              <div class="card-sizes">Tamanhos: ${item.tamanhos}</div>
-              <div class="card-price">${item.preco}</div>
-              <a class="btn-buy" href="${buildWhatsAppLink(msg)}" target="_blank">
-                Pedir no WhatsApp
+            <div class="product-info">
+              <div class="product-name">${p.nome}</div>
+              <div class="price-row">
+                <span class="old-price">${p.precoAntigo}</span>
+                <span class="new-price">${p.preco}</span>
+              </div>
+              <div class="pix-note">${p.pix}</div>
+              <a class="btn-order" href="${buildWaUrl(msg)}" target="_blank">
+                Pedir Tam. ${tamanhoSelecionado}
               </a>
             </div>
           </article>
@@ -815,8 +1080,7 @@
       }).join("");
     }
 
-    updateFloatButton();
-    filterProducts();
+    renderProducts();
   </script>
 </body>
 </html>
