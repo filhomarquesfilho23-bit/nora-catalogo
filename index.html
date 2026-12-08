@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NÒRA | Moda Feminina em Teresina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f5;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #6b645f;
+      --accent: #b87365;
+      --accent-dark: #94564a;
+      --whatsapp: #25d366;
+      --border: #ebe4df;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+    }
+
+    .top-bar {
+      background: #1c1917;
+      color: #f5ebe6;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 8px 12px;
+      letter-spacing: 0.4px;
+    }
+
+    header {
+      background: var(--surface);
+      padding: 24px 16px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fdf6f3;
+      border: 1px solid #f0dfd8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text);
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .rating-badge span.stars {
+      color: #eab308;
+    }
+
+    .quick-tools {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .tool-btn {
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--accent-dark);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .tool-btn:hover {
+      background: #fdf6f3;
+    }
+
+    .tool-status {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .store-info {
+      max-width: 960px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.82rem;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .info-card span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .controls {
+      max-width: 960px;
+      margin: 18px auto 12px;
+      padding: 0 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .catalog {
+      max-width: 960px;
+      margin: 10px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .catalog {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #efeae6;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(28, 25, 23, 0.85);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 2px 0 4px;
+      color: var(--text);
+    }
+
+    .card-sizes {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--text);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 9px;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-dark);
+    }
+
+    .location-box {
+      max-width: 960px;
+      margin: 26px auto 10px;
+      padding: 0 16px;
+    }
+
+    .location-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .location-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .location-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-map {
+      display: inline-block;
+      border: 1px solid var(--text);
+      color: var(--text);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .modal-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-box p.sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .result-banner {
+      background: #fdf6f3;
+      border: 1px solid #ecd6cd;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 0.86rem;
+    }
+
+    .result-banner strong {
+      color: var(--accent-dark);
+      font-size: 0.96rem;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: var(--whatsapp);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ Novidades toda semana • Delivery em Teresina e retirada no Grand Dirceu Shopping
+  </div>
+
+  <header>
+    <div class="brand-title">NÒRA</div>
+    <div class="brand-sub">Moda Feminina • Teresina (@lojanora_)</div>
+    <div class="rating-badge">
+      <span class="stars">★★★★★</span> 5,0 no Google • Grand Dirceu Shopping
+    </div>
+  </header>
+
+  <section class="quick-tools">
+    <button class="tool-btn" onclick="openModal('modalProvador')">
+      <div>
+        👗 Provador Virtual
+        <span class="tool-status" id="statusTamanho">Descubra seu tamanho ideal</span>
+      </div>
+    </button>
+    <button class="tool-btn" onclick="openModal('modalEntrega')">
+      <div>
+        🛵 Entrega em Teresina
+        <span class="tool-status" id="statusEntrega">Calcular frete ou retirada</span>
+      </div>
+    </button>
+  </section>
+
+  <section class="store-info">
+    <div class="info-card">
+      <strong>📍 Onde estamos</strong>
+      <span>Grand Dirceu Shopping - Av. Dep. Paulo Ferraz, Teresina - PI</span>
+    </div>
+    <div class="info-card">
+      <strong>🕒 Funcionamento</strong>
+      <span>Aberto • Fecha às 19:00</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input 
+      type="text" 
+      id="searchInput" 
+      class="search-input" 
+      placeholder="Buscar peça (ex: conjunto, vestido, alfaiataria...)"
+      oninput="filterProducts()"
+    />
+    <div class="filters" id="filterBar">
+      <button class="filter-btn active" onclick="setCategory('Todos', this)">Todos</button>
+      <button class="filter-btn" onclick="setCategory('Conjuntos', this)">Conjuntos</button>
+      <button class="filter-btn" onclick="setCategory('Vestidos', this)">Vestidos</button>
+      <button class="filter-btn" onclick="setCategory('Alfaiataria', this)">Alfaiataria</button>
+      <button class="filter-btn" onclick="setCategory('Promoção', this)">Destaques</button>
+    </div>
+  </section>
+
+  <main class="catalog" id="catalogGrid"></main>
+
+  <section class="location-box">
+    <div class="location-card">
+      <h3>Visite nossa loja física</h3>
+      <p>Grand Dirceu Shopping — Av. Dep. Paulo Ferraz - Beira Rio, Teresina - PI, 64075-535</p>
+      <a 
+        class="btn-map" 
+        href="https://www.google.com/maps/search/?api=1&query=NORA+Moda+Feminina+Grand+Dirceu+Shopping+Teresina" 
+        target="_blank"
+      >
+        Abrir rota no Google Maps
+      </a>
+    </div>
+  </section>
+
+  <a 
+    id="floatWhatsApp"
+    class="whatsapp-float" 
+    href="#" 
+    target="_blank"
+  >
+    💬 Falar com consultora no WhatsApp
+  </a>
+
+  <div class="modal-backdrop" id="modalProvador" onclick="backdropClose(event, 'modalProvador')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modalProvador')">×</button>
+      <h3>Provador Virtual</h3>
+      <p class="sub">Informe suas medidas aproximadas para recomendarmos seu tamanho na NÒRA.</p>
+
+      <div class="form-group">
+        <label>Sua altura (cm)</label>
+        <input type="number" id="alturaInput" placeholder="Ex: 165" value="165" min="140" max="200">
+      </div>
+
+      <div class="form-group">
+        <label>Seu peso aproximado (kg)</label>
+        <input type="number" id="pesoInput" placeholder="Ex: 62" value="62" min="40" max="140">
+      </div>
+
+      <div class="form-group">
+        <label>Como prefere o caimento?</label>
+        <select id="caimentoInput">
+          <option value="padrao">Ajustado na medida (Padrão)</option>
+          <option value="soltinho">Mais soltinho / confortável</option>
+        </select>
+      </div>
+
+      <div class="result-banner" id="resultadoProvador">
+        Tamanho sugerido: <strong>M (38/40)</strong> — Ideal para peças de alfaiataria e vestidos fluidos.
+      </div>
+
+      <button class="btn-buy" onclick="aplicarTamanho()">Salvar meu tamanho no catálogo</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalEntrega" onclick="backdropClose(event, 'modalEntrega')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modalEntrega')">×</button>
+      <h3>Entrega em Teresina</h3>
+      <p class="sub">Consulte a taxa estimada de motoboy saindo do Grand Dirceu Shopping ou retire grátis.</p>
+
+      <div class="form-group">
+        <label>Selecione sua região / bairro</label>
+        <select id="zonaSelect" onchange="calcularEntrega()">
+          <option value="retirada">Retirar na loja (Grand Dirceu Shopping) — Grátis</option>
+          <option value="sudeste">Zona Sudeste (Dirceu, Renascença, Gurupi, Parque Ideal)</option>
+          <option value="leste">Zona Leste (Fátima, Jóquei, Ininga, São Cristóvão, Horto)</option>
+          <option value="centro">Centro / Sul (Centro, Piçarra, Monte Castelo, Vermelha)</option>
+          <option value="norte">Zona Norte (Primavera, Buenos Aires, Mocambinho, Aeroporto)</option>
+          <option value="timon">Timon - MA (Centro / Parque Piauí)</option>
+        </select>
+      </div>
+
+      <div class="result-banner" id="resultadoEntrega">
+        <strong>Retirada na loja: R$ 0,00 (Grátis)</strong><br>
+        Pronto para retirada no mesmo dia até às 19:00.
+      </div>
+
+      <button class="btn-buy" onclick="aplicarEntrega()">Confirmar opção de entrega</button>
+    </div>
+  </div>
+
+  <script>
+    // Número oficial da NÒRA Moda Feminina (Grand Dirceu Shopping - Teresina)
+    const WHATSAPP_LOJA = "5586981698771";
+
+    const produtos = [
+      {
+        nome: "Conjunto Alfaiataria Pantalona",
+        categoria: "Conjuntos",
+        tag: "Vitrine",
+        tamanhos: "P, M, G",
+        preco: "R$ 169,90",
+        imagem: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Vestido Midi Fluido Elegante",
+        categoria: "Vestidos",
+        tag: "Novidade",
+        tamanhos: "P, M, G, GG",
+        preco: "R$ 149,90",
+        imagem: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Blazer Estruturado Clássico",
+        categoria: "Alfaiataria",
+        tag: "Mais vendido",
+        tamanhos: "P, M, G",
+        preco: "R$ 189,90",
+        imagem: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Conjunto Linho Leve Off-White",
+        categoria: "Conjuntos",
+        tag: "Destaque",
+        tamanhos: "M, G",
+        preco: "R$ 159,90",
+        imagem: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Vestido Longo Festa & Eventos",
+        categoria: "Vestidos",
+        tag: "Promoção",
+        tamanhos: "P, M, G",
+        preco: "R$ 179,90",
+        imagem: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        nome: "Calça Alfaiataria Cintura Alta",
+        categoria: "Alfaiataria",
+        tag: "Essencial",
+        tamanhos: "36 ao 44",
+        preco: "R$ 129,90",
+        imagem: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let selectedCategory = "Todos";
+    let tamanhoEscolhido = "";
+    let entregaEscolhida = "";
+
+    function buildWhatsAppLink(texto) {
+      return `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function updateFloatButton() {
+      let msg = "Olá! Vim pelo catálogo digital da NÒRA Moda Feminina e gostaria de ver as novidades.";
+      if (tamanhoEscolhido) msg += ` Meu tamanho sugerido é ${tamanhoEscolhido}.`;
+      if (entregaEscolhida) msg += ` Preferência: ${entregaEscolhida}.`;
+      document.getElementById("floatWhatsApp").href = buildWhatsAppLink(msg);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+      if (id === "modalProvador") calcularTamanho();
+      if (id === "modalEntrega") calcularEntrega();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function calcularTamanho() {
+      const altura = parseFloat(document.getElementById("alturaInput").value) || 165;
+      const peso = parseFloat(document.getElementById("pesoInput").value) || 62;
+      const caimento = document.getElementById("caimentoInput").value;
+      const imc = peso / ((altura / 100) * (altura / 100));
+
+      let tam = "M (38/40)";
+      if (imc < 20.5) tam = "P (36/38)";
+      else if (imc < 24.5) tam = "M (38/40)";
+      else if (imc < 28.5) tam = "G (42/44)";
+      else tam = "GG (44/46)";
+
+      if (caimento === "soltinho") {
+        if (tam.startsWith("P")) tam = "M (38/40)";
+        else if (tam.startsWith("M")) tam = "G (42/44)";
+        else if (tam.startsWith("G ")) tam = "GG (44/46)";
+      }
+
+      document.getElementById("resultadoProvador").innerHTML =
+        `Tamanho recomendado: <strong>${tam}</strong><br>Caimento pensado para valorizar o conforto da peça.`;
+      return tam;
+    }
+
+    document.getElementById("alturaInput").addEventListener("input", calcularTamanho);
+    document.getElementById("pesoInput").addEventListener("input", calcularTamanho);
+    document.getElementById("caimentoInput").addEventListener("change", calcularTamanho);
+
+    function aplicarTamanho() {
+      tamanhoEscolhido = calcularTamanho();
+      document.getElementById("statusTamanho").textContent = `Seu tamanho: ${tamanhoEscolhido}`;
+      updateFloatButton();
+      filterProducts();
+      closeModal("modalProvador");
+    }
+
+    const tabelasFrete = {
+      retirada: {
+        titulo: "Retirada na loja: R$ 0,00 (Grátis)",
+        detalhe: "Grand Dirceu Shopping — Pronto para retirada hoje até às 19:00.",
+        resumo: "Retirada grátis no Grand Dirceu Shopping"
+      },
+      sudeste: {
+        titulo: "Zona Sudeste (Dirceu e região): ~R$ 8,00 a R$ 10,00",
+        detalhe: "Entrega rápida via motoboy em até 45 min após confirmação.",
+        resumo: "Entrega Zona Sudeste (~R$ 8 a R$ 10)"
+      },
+      leste: {
+        titulo: "Zona Leste (Jóquei, Fátima, Ininga): ~R$ 12,00 a R$ 15,00",
+        detalhe: "Entrega no mesmo dia via motoboy parceiro.",
+        resumo: "Entrega Zona Leste (~R$ 12 a R$ 15)"
+      },
+      centro: {
+        titulo: "Centro / Zona Sul: ~R$ 12,00 a R$ 16,00",
+        detalhe: "Entrega no mesmo dia em horário comercial.",
+        resumo: "Entrega Centro/Sul (~R$ 12 a R$ 16)"
+      },
+      norte: {
+        titulo: "Zona Norte: ~R$ 15,00 a R$ 18,00",
+        detalhe: "Entrega agendada no mesmo dia.",
+        resumo: "Entrega Zona Norte (~R$ 15 a R$ 18)"
+      },
+      timon: {
+        titulo: "Timon - MA: ~R$ 16,00 a R$ 20,00",
+        detalhe: "Consulte disponibilidade de horário com a consultora.",
+        resumo: "Entrega em Timon (~R$ 16 a R$ 20)"
+      }
+    };
+
+    function calcularEntrega() {
+      const zona = document.getElementById("zonaSelect").value;
+      const info = tabelasFrete[zona];
+      document.getElementById("resultadoEntrega").innerHTML =
+        `<strong>${info.titulo}</strong><br>${info.detalhe}`;
+      return info.resumo;
+    }
+
+    function aplicarEntrega() {
+      entregaEscolhida = calcularEntrega();
+      document.getElementById("statusEntrega").textContent = entregaEscolhida;
+      updateFloatButton();
+      filterProducts();
+      closeModal("modalEntrega");
+    }
+
+    function setCategory(cat, btn) {
+      selectedCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const term = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("catalogGrid");
+
+      const filtered = produtos.filter(item => {
+        const matchCat =
+          selectedCategory === "Todos" ||
+          item.categoria === selectedCategory ||
+          (selectedCategory === "Promoção" && (item.tag === "Promoção" || item.tag === "Destaque"));
+        const matchText =
+          item.nome.toLowerCase().includes(term) ||
+          item.categoria.toLowerCase().includes(term);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(item => {
+        let msg = `Olá! Tenho interesse na peça *${item.nome}* (${item.preco}) que vi no catálogo da NÒRA.`;
+        if (tamanhoEscolhido) msg += `\n• Tamanho sugerido no provador: *${tamanhoEscolhido}*`;
+        if (entregaEscolhida) msg += `\n• Opção de entrega: *${entregaEscolhida}*`;
+
+        return `
+          <article class="card">
+            <div class="card-img-wrap">
+              <span class="tag">${item.tag}</span>
+              <img src="${item.imagem}" alt="${item.nome}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <span class="card-cat">${item.categoria}</span>
+              <h2 class="card-title">${item.nome}</h2>
+              <div class="card-sizes">Tamanhos: ${item.tamanhos}</div>
+              <div class="card-price">${item.preco}</div>
+              <a class="btn-buy" href="${buildWhatsAppLink(msg)}" target="_blank">
+                Pedir no WhatsApp
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    updateFloatButton();
+    filterProducts();
+  </script>
+</body>
+</html>
